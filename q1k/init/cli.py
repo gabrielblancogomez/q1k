@@ -122,20 +122,7 @@ def run_init(project_path, task, subject_id, session_id, run_id, site):
         print(f"Warning: Could not export HTML report: {e}")
         print(f"Marimo notebook saved: {out_notebook}")
 
-    # Run the notebook to execute the cells
-    try:
-        print(f"Running notebook: {out_notebook}")
-        subprocess.run(
-            ["marimo", "run", str(out_notebook)],
-            check=True,
-            capture_output=True,
-            text=True
-        )
-        print("Notebook executed successfully")
-    except subprocess.CalledProcessError as e:
-        print(f"Error running notebook: {e.stderr}")
-    except FileNotFoundError:
-        print("Warning: 'marimo' command not found - install with: pip install marimo")
+
     return out_notebook
 
 
